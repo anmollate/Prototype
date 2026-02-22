@@ -1,0 +1,17 @@
+{
+    "name": "FirstAid Pro",
+    "short_name": "FirstAid",
+    "description": "Emergency first aid guide",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0d0d0d",
+    "theme_color": "#ff4757",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/3063/3063200.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

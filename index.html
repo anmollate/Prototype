@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FirstAid Pro | Emergency Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="header-content">
+                <div class="brand">
+                    <i data-lucide="shield-plus" class="logo-icon"></i>
+                    <h1>FirstAid <span>Pro</span></h1>
+                </div>
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="searchInput" placeholder="Search emergency...">
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContainer">
+            <!-- Dynamic content will be injected here -->
+            <div id="homeView">
+                <div class="emergency-grid" id="emergencyGrid">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+
+            <div id="detailView" class="hidden">
+                <button id="backBtn" class="back-btn">
+                    <i data-lucide="arrow-left"></i> Back to Home
+                </button>
+                <div id="detailContent">
+                    <!-- Detail content injected here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Always call local emergency services in life-threatening situations.</p>
+        </footer >
+    </div>
+
+    <script type="module" src="main.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered', reg))
+                    .catch(err => console.log('SW Error', err));
+            });
+        }
+    </script>
+</body>
+</html>
